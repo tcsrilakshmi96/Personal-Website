@@ -16,7 +16,7 @@
   --bg-card: #1a161e;
   --text: #ede4dc;
   --text-muted: #8a7b80;
-  --text-dim: #6a5d62;
+  --text-dim: #8a7a82;
   --accent: #d4a0a0;
   --accent-light: #e4b8b8;
   --accent-dark: #b48888;
@@ -1095,6 +1095,20 @@ body .cursor-follower.hovering {
   font-weight: 500;
   color: var(--text);
   margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.venture-social {
+  color: var(--text-dim);
+  transition: color 0.3s ease, transform 0.3s ease;
+  display: inline-flex;
+}
+
+.venture-social:hover {
+  color: var(--accent);
+  transform: scale(1.15);
 }
 
 .venture-type {
@@ -1463,4 +1477,93 @@ body .cursor-follower.hovering {
 /* ---------- SMOOTH SCROLL PADDING ---------- */
 section[id] {
   scroll-margin-top: 80px;
+}
+
+/* ---------- ACCESSIBILITY ---------- */
+a:focus-visible,
+button:focus-visible,
+.skill-tag:focus-visible,
+.nav-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- BACK TO TOP ---------- */
+.back-to-top {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.4s ease, visibility 0.4s ease, transform 0.4s var(--ease-out-expo),
+              border-color 0.3s ease, background 0.3s ease;
+  z-index: 100;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  border-color: var(--accent);
+  background: rgba(212, 160, 160, 0.1);
+}
+
+/* ---------- IPHONE NOTCH SAFE AREA ---------- */
+@supports (padding-top: env(safe-area-inset-top)) {
+  .nav {
+    padding-top: max(16px, env(safe-area-inset-top));
+  }
+  .footer {
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}
+
+/* ---------- ADDITIONAL MOBILE FIXES ---------- */
+@media (max-width: 600px) {
+  .impact-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+  }
+  .impact-card {
+    padding: 20px;
+  }
+  section[id] {
+    scroll-margin-top: 60px;
+  }
+}
+
+@media (max-width: 400px) {
+  .impact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .ventures-grid {
+    grid-template-columns: 1fr;
+  }
+  .journey-hint {
+    display: none;
+  }
+  .back-to-top {
+    bottom: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+  }
 }

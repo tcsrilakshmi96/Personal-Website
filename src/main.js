@@ -249,11 +249,23 @@ document.addEventListener('mousemove', (e) => {
 // ----- Scroll-based camera & scene changes -----
 let scrollProgress = 0;
 
-// ----- Animation Loop -----
+// ----- Animation Loop with visibility optimization -----
 const clock = new THREE.Clock();
+let isCanvasVisible = true;
+
+// Pause Three.js rendering when hero is far off-screen
+const canvasObserver = new IntersectionObserver(
+  (entries) => {
+    isCanvasVisible = entries[0].isIntersecting;
+  },
+  { threshold: 0, rootMargin: '200px' }
+);
+const heroSection = document.getElementById('hero');
+if (heroSection) canvasObserver.observe(heroSection);
 
 function animate() {
   requestAnimationFrame(animate);
+  if (!isCanvasVisible) return;
   const elapsed = clock.getElapsedTime();
 
   // Smooth camera rotation from mouse
@@ -658,5 +670,23 @@ ScrollTrigger.create({
   },
   once: true,
 });
+
+// =============================================
+// BACK TO TOP BUTTON
+// =============================================
+const backToTop = document.getElementById('back-to-top');
+if (backToTop) {
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > window.innerHeight) {
+      backToTop.classList.add('visible');
+    } else {
+      backToTop.classList.remove('visible');
+    }
+  }, { passive: true });
+
+  backToTop.addEventListener('click', () => {
+    lenis.scrollTo(0, { duration: 1.5 });
+  });
+}
 
 console.log('✨ Srilakshmi Barathi — Personal Website loaded');
